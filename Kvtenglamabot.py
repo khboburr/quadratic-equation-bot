@@ -129,8 +129,8 @@ def solve(update,context):
     elif msg =='Show users' and update.message.from_user.id == 0:
         msg2 = str(list(set(i_l)))
         a = len(msg2)//2
-        update.message.reply_text(msg2[:a],reply_markup=buttons_for_admin)
-        update.message.reply_text(msg2[a:],reply_markup=buttons_for_admin)
+        update.message.reply_text(msg2[:a],reply_markup=buttons)
+        update.message.reply_text(msg2[a:],reply_markup=buttons)
 
     elif  msg[:3]=='rbt' and update.message.from_user.id==0:
         global r_text
