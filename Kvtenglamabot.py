@@ -140,12 +140,12 @@ def solve(update,context):
 
     elif msg =='Show users' and update.message.from_user.id == 0:
         try:
-            update.message.reply_text(list(set(i_l,reply_markup=buttons)
+            update.message.reply_text(list(set(i_l)),reply_markup=buttons)
         except:
             msg2 = list(set(i_l))
             a = len(msg2)//2
-            update.message.reply_text(str(msg2[:a]),reply_markup=buttons)
-            update.message.reply_text(str(msg2[a:]),reply_markup=buttons)
+            update.message.reply_text(msg2[:a],reply_markup=buttons)
+            update.message.reply_text(msg2[a:],reply_markup=buttons)
 
     elif  msg[:3]=='rbt' and update.message.from_user.id==0:
         global r_text
