@@ -128,7 +128,7 @@ def solve(update,context):
         update.message.reply_text(f"Number of users = {len(set(i_l))}",reply_markup=buttons)
 
     elif msg =='Show users' and update.message.from_user.id == 0:
-        msg2 = str((set(i_l))
+        msg2 = str(set(i_l))
         a = len(msg2)//2
         update.message.reply_text(str(msg2[:a]),reply_markup=buttons)
         update.message.reply_text(str(msg2[a:]),reply_markup=buttons)
