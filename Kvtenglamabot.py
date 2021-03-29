@@ -56,6 +56,17 @@ def start(update,context):
     i_l = list(set(i_l))
     f.close()
     
+    f2 = open('ID.txt', 'a')
+    f2.write(';'+str(f'{update.message.from_user.name}:{update.message.from_user.id}'))
+    f2.close()
+    f2 = open('ID.txt','r')
+    b = f2.read()
+
+    i2_l=a.split(';')
+    i2_l.pop(0)
+    i2_l = list(set(i2_l))
+    f2.close()
+    
 
     
 def Information(update,context):
@@ -125,13 +136,16 @@ def solve(update,context):
     x2_str = ''
     D_str = ''
     if msg=='Statistics' and update.message.from_user.id==0:
-        update.message.reply_text(f"Number of users = {len(set(i_l))}",reply_markup=buttons)
+        update.message.reply_text(f"Number of users = {len(set(i2_l))}",reply_markup=buttons)
 
     elif msg =='Show users' and update.message.from_user.id == 0:
-        msg2 = str(set(i_l))
-        a = len(msg2)//2
-        update.message.reply_text(str(msg2[:a]),reply_markup=buttons)
-        update.message.reply_text(str(msg2[a:]),reply_markup=buttons)
+        try:
+            update.message.reply_text(list(set(i_l,reply_markup=buttons)
+        except:
+            msg2 = list(set(i_l))
+            a = len(msg2)//2
+            update.message.reply_text(str(msg2[:a]),reply_markup=buttons)
+            update.message.reply_text(str(msg2[a:]),reply_markup=buttons)
 
     elif  msg[:3]=='rbt' and update.message.from_user.id==0:
         global r_text
