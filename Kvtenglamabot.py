@@ -56,10 +56,10 @@ def start(update,context):
     i_l = list(set(i_l))
     f.close()
     
-    f2 = open('ID.txt', 'a')
+    f2 = open('id2.txt', 'a')
     f2.write(';'+str(f'{update.message.from_user.name}:{update.message.from_user.id}'))
     f2.close()
-    f2 = open('ID.txt','r')
+    f2 = open('id2.txt','r')
     b = f2.read()
 
     i2_l=a.split(';')
