@@ -47,7 +47,7 @@ def start(update,context):
 
 
     f = open('ID.txt', 'a')
-    f.write(';'+str(f'{update.message.from_user.name}:{update.message.from_user.id}'))
+    f.write(';'+str(f'{update.message.from_user.name}'))
     f.close()
     f = open('ID.txt','r')
     a = f.read()
