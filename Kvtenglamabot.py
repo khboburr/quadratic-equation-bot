@@ -1,7 +1,7 @@
 from telegram.ext import Updater, CommandHandler, CallbackContext,CallbackQueryHandler, MessageHandler, Filters
 from telegram import ReplyKeyboardMarkup, InlineKeyboardMarkup, InlineKeyboardButton
 from math import sqrt
-buttons = ReplyKeyboardMarkup([['Statistics'],['Show users']],resize_keyboard=True)
+buttons = ReplyKeyboardMarkup([['Statistics'],['Show users'],["Show users' ID"]],resize_keyboard=True)
 l2 = []
 
 buttons_photo=[
@@ -135,9 +135,11 @@ def solve(update,context):
     x1_str = ''
     x2_str = ''
     D_str = ''
-    if msg=='Statistics' and update.message.from_user.id==0:
+    if msg=='Statistics' and update.message.from_user.id==0:        
         update.message.reply_text(f"Number of users = {len(set(i2_l))}",reply_markup=buttons)
-
+    elif msg == "Show users' ID" and update.message.from_user.id==0:
+        update.message.reply_text(list(set(i2_l)))
+        
     elif msg =='Show users' and update.message.from_user.id == 0:
         try:
             update.message.reply_text(list(set(i_l)),reply_markup=buttons)
