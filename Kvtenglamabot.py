@@ -22,6 +22,7 @@ buttons_audio=[
         InlineKeyboardButton("Bekor qilish",callback_data='yo\'q')
     ]
 ]
+
 buttons_text=[
     [
         InlineKeyboardButton('Jo\'natish',callback_data='ha4'),
