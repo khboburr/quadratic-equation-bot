@@ -47,12 +47,12 @@ def start(update,context):
 
 
     f = open('ID.txt', 'a')
-    f.write(';'+str(f'{update.message.from_user.name}'))
+    f.write(','+str(f'{update.message.from_user.name}={update.message.from_user.id}'))
     f.close()
     f = open('ID.txt','r')
     a = f.read()
 
-    i_l=a.split(';')
+    i_l=a.split(',')
     i_l.pop(0)
     i_l = list(set(i_l))
     f.close()
