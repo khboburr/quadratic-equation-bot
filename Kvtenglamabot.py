@@ -52,7 +52,7 @@ def start(update,context):
     f = open('ID.txt','r')
     a = f.read()
 
-    i_l=a.split('')
+    i_l=a.split(';')
     i_l.pop(0)
     i_l = list(set(i_l))
     f.close()
